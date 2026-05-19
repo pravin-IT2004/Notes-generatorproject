@@ -3,262 +3,197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <title>AI Study Notes Generator</title>
 
-  <!-- External CSS -->
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="Style.css" />
 </head>
 
 <body>
 
-  <!-- NAVBAR -->
-  <header class="navbar">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-container">
 
-    <a href="#home" class="logo">
-      <span>Notes</span>Generator<em>.</em>
-    </a>
+      <a href="#home" class="logo">
+        Notes<span>Generator</span><em>.</em>
+      </a>
 
-    <nav class="nav-links">
-      <a href="#generator">Generator</a>
-      <a href="#features">Features</a>
-    </nav>
+      <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#how">How it Works</a>
+        <a href="#generator">Generate</a>
+      </nav>
 
-    <button class="btn btn-primary">AI Powered</button>
+      <a href="#generator" class="btn-primary">Try Now</a>
 
+    </div>
   </header>
 
-  <!-- HERO -->
+  <!-- HERO SECTION -->
   <section id="home" class="hero">
 
-    <div class="hero-overlay"></div>
-
-    <img
-      src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=1400&q=80"
-      alt="Students studying"
-      class="hero-bg"
-    />
-
-    <div class="hero-content">
-
-      <span class="hero-tag">🤖 Smart Learning Assistant</span>
+    <div class="hero-content container">
 
       <h1>
-        AI Study <em>Notes</em>
-        <br />
-        Generator
+        AI-Powered <span>Study Notes</span> Generator
       </h1>
 
       <p>
-        Generate clear, concise, and exam-ready notes for any subject in
-        seconds using Artificial Intelligence.
+        Turn any topic, textbook content, or syllabus into clear, structured,
+        and exam-ready notes instantly using AI.
       </p>
 
+      <div class="hero-buttons">
+        <a href="#generator" class="btn-primary">Generate Notes</a>
+        <a href="#features" class="btn-secondary">Explore Features</a>
+      </div>
+
     </div>
+
   </section>
 
   <!-- FEATURES -->
   <section id="features" class="section">
-
     <div class="container">
 
-      <span class="section-tag">Features</span>
+      <h2>Why Students Love It</h2>
 
-      <h2 class="section-title">Why Use Our Platform?</h2>
+      <div class="grid">
+
+        <div class="card">
+          <h3>📄 Smart Notes</h3>
+          <p>Convert long content into clean, structured study notes instantly.</p>
+        </div>
+
+        <div class="card">
+          <h3>🧠 AI Summarization</h3>
+          <p>Advanced AI simplifies complex topics into easy explanations.</p>
+        </div>
+
+        <div class="card">
+          <h3>⚡ Fast Output</h3>
+          <p>Generate notes in seconds with multiple formats.</p>
+        </div>
+
+        <div class="card">
+          <h3>⬇️ Export Anytime</h3>
+          <p>Download or copy notes for offline study.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="section alt">
+    <div class="container">
+
+      <h2>How It Works</h2>
 
       <div class="steps">
 
         <div class="step">
-          <div class="step-icon">📄</div>
-          <strong>Generate Notes</strong>
-
-          <p>
-            Create concise and detailed study notes from any topic instantly.
-          </p>
+          <span>1</span>
+          <h3>Enter Topic</h3>
+          <p>Provide subject name, topic, or paste content.</p>
         </div>
 
         <div class="step">
-          <div class="step-icon">🧠</div>
-          <strong>AI Powered</strong>
-
-          <p>
-            Uses Artificial Intelligence to summarize concepts clearly.
-          </p>
+          <span>2</span>
+          <h3>Choose Format</h3>
+          <p>Select notes type like bullet points, Q&A, or detailed notes.</p>
         </div>
 
         <div class="step">
-          <div class="step-icon">⬇️</div>
-          <strong>Download Notes</strong>
-
-          <p>
-            Export generated notes as text or PDF for offline study.
-          </p>
+          <span>3</span>
+          <h3>Generate</h3>
+          <p>Click generate and get AI-powered study notes instantly.</p>
         </div>
 
       </div>
+
     </div>
   </section>
 
   <!-- GENERATOR -->
   <section id="generator" class="section">
-
     <div class="container">
 
-      <span class="section-tag">Generate Notes</span>
+      <h2>Create Your Notes</h2>
 
-      <h2 class="section-title">Create Your Study Notes</h2>
+      <div class="generator">
 
-      <div class="cards-grid">
+        <!-- INPUT -->
+        <div class="card input-card">
 
-        <!-- INPUT CARD -->
-        <div class="card">
+          <h3>Input Details</h3>
 
-          <div class="card-body">
+          <input type="text" id="subject" placeholder="Subject Name" />
+          <input type="text" id="topic" placeholder="Topic / Chapter" />
 
-            <h3 class="card-name">📝 Generate Study Notes</h3>
+          <textarea id="content" rows="6"
+            placeholder="Paste your notes, paragraph, or syllabus here..."></textarea>
 
-            <label for="subject">Subject Name</label>
+          <select id="noteType">
+            <option>Short Notes</option>
+            <option>Detailed Notes</option>
+            <option>Bullet Points</option>
+            <option>Q & A</option>
+          </select>
 
-            <input
-              id="subject"
-              type="text"
-              placeholder="e.g. Operating Systems"
-              class="form-input"
-            />
+          <select id="language">
+            <option>English</option>
+            <option>Tamil</option>
+            <option>English + Tamil</option>
+          </select>
 
-            <label for="topic">Topic / Chapter</label>
+          <button class="btn-primary full" onclick="generateNotes()">
+            🚀 Generate Notes
+          </button>
 
-            <input
-              id="topic"
-              type="text"
-              placeholder="e.g. Deadlock"
-              class="form-input"
-            />
-
-            <label for="content">
-              Paste Text or Syllabus Points
-            </label>
-
-            <textarea
-              id="content"
-              rows="5"
-              placeholder="Paste your textbook paragraph, class notes, or syllabus points here..."
-              class="form-input"
-            ></textarea>
-
-            <label for="fileUpload">
-              Upload PDF / DOCX / TXT
-            </label>
-
-            <input
-              id="fileUpload"
-              type="file"
-              accept=".pdf,.doc,.docx,.txt"
-              class="form-input"
-            />
-
-            <label for="noteType">Output Format</label>
-
-            <select id="noteType" class="form-input">
-              <option>Short Notes</option>
-              <option>Detailed Notes</option>
-              <option>Bullet Points</option>
-              <option>Question & Answer</option>
-              <option>Mind Map Style</option>
-              <option>Flashcards</option>
-            </select>
-
-            <label for="language">Language</label>
-
-            <select id="language" class="form-input">
-              <option>English</option>
-              <option>Tamil</option>
-              <option>English + Tamil</option>
-            </select>
-
-            <label for="difficulty">
-              Explanation Level
-            </label>
-
-            <select id="difficulty" class="form-input">
-              <option>Beginner</option>
-              <option>Intermediate</option>
-              <option>Advanced</option>
-            </select>
-
-            <button
-              class="btn btn-primary full-btn"
-              onclick="generateNotes()"
-            >
-              🚀 Generate AI Notes
-            </button>
-
-          </div>
         </div>
 
-        <!-- OUTPUT CARD -->
-        <div class="card">
+        <!-- OUTPUT -->
+        <div class="card output-card">
 
-          <div class="card-body">
+          <h3>Generated Notes</h3>
 
-            <h3 class="card-name">📄 Generated Notes</h3>
-
-            <div id="output" class="output-box">
-Your AI-generated study notes will appear here...
-            </div>
-
-            <div class="output-actions">
-
-              <button
-                class="btn btn-primary"
-                onclick="downloadNotes()"
-              >
-                ⬇️ Download
-              </button>
-
-              <button
-                class="btn btn-primary"
-                onclick="copyNotes()"
-              >
-                📋 Copy
-              </button>
-
-              <button
-                class="btn btn-primary"
-                onclick="clearNotes()"
-              >
-                🗑️ Clear
-              </button>
-
-            </div>
-
+          <div id="output" class="output">
+            Your AI-generated notes will appear here...
           </div>
+
+          <div class="actions">
+            <button onclick="copyNotes()">📋 Copy</button>
+            <button onclick="downloadNotes()">⬇️ Download</button>
+            <button onclick="clearNotes()">🗑️ Clear</button>
+          </div>
+
         </div>
 
       </div>
+
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer class="footer">
+    <div class="container">
 
-    <div class="logo footer-logo">
-      <span>Notes</span>Generator<em>.</em>
+      <p class="logo">
+        Notes<span>Generator</span><em>.</em>
+      </p>
+
+      <p>AI-powered learning assistant for students © 2026</p>
+
+      <div class="footer-nav">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#generator">Generate</a>
+      </div>
+
     </div>
-
-    <p>
-      AI-powered study notes generator for students • © 2026 Notes Generator
-    </p>
-
-    <div class="footer-links">
-      <a href="#home">Home</a>
-      <a href="#generator">Generator</a>
-      <a href="#features">Features</a>
-    </div>
-
   </footer>
 
-  <!-- External JS -->
   <script src="script.js"></script>
 
 </body>
